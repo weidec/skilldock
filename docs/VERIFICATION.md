@@ -101,7 +101,10 @@ SUMMARY total=36 passed=36 failed=0 errors=0
 ### Compose 配置解析（实际执行）
 
 ```powershell
-_tools\docker-compose.exe -f docker-compose.yml config
+# 本次交付环境使用独立下载的 Compose CLI v5.8.1 单文件二进制（不随仓库分发）
+docker-compose.exe -f docker-compose.yml config
+# 安装了 Docker Desktop / Docker Engine 的机器上等价于：
+docker compose -f docker-compose.yml config
 ```
 
 结果：**exit 0**。解析出的关键配置：
@@ -118,7 +121,10 @@ _tools\docker-compose.exe -f docker-compose.yml config
 ### Dockerfile 静态检查（实际执行）
 
 ```powershell
-_tools\hadolint.exe Dockerfile
+# 本次使用 Hadolint 2.12.0 的独立 Windows 单文件二进制（不随仓库分发）
+hadolint.exe Dockerfile
+# 或使用你本机安装的 hadolint：
+hadolint Dockerfile
 ```
 
 结果：**exit 0，无告警**（Hadolint 2.12.0）。另有 `tests/test_deployment_assets.py`
