@@ -58,6 +58,15 @@ class SkillDockHandler(BaseHTTPRequestHandler):
     started_at: float = 0.0
 
     # ----- plumbing ------------------------------------------------------
+    def handle_one_request(self) -> None:
+        # Browsers and HTTP clients routinely drop idle keep-alive sockets.
+        # http.server lets that ConnectionError bubble up and print a noisy
+        # traceback; a dropped client connection is normal, so just close.
+        try:
+            super().handle_one_request()
+        except ConnectionError:
+            self.close_connection = True
+
     def log_message(self, fmt: str, *args: Any) -> None:  # noqa: A003
         if self.verbose:
             super().log_message(fmt, *args)
