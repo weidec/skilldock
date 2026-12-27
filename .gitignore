@@ -1,1 +1,15 @@
-# placeholder
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+.env
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

@@ -1,0 +1,33 @@
+services:
+  skilldock:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: skilldock:1.0.0
+    container_name: skilldock
+    ports:
+      # Bound to localhost by default. Change the left side only if you
+      # intentionally want to expose the read-only catalog on your LAN.
+      - "127.0.0.1:${SKILLDOCK_HOST_PORT:-8787}:8787"
+    environment:
+      SKILLDOCK_HOST: "0.0.0.0"
+      SKILLDOCK_PORT: "8787"
+      SKILLDOCK_EXTRA_SKILLS_DIR: "/data/skills"
+      SKILLDOCK_URL: "http://127.0.0.1:8787"
+    volumes:
+      # Drop your own SKILL.md folders here. Read-only inside the container.
+      - ./extra-skills:/data/skills:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-m", "skilldock", "healthcheck"]
+      interval: 30s
+      timeout: 4s
+      retries: 3
+      start_period: 5s
